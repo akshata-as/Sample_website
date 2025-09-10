@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Tracking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* CSS will go here */
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333;
+            --border-color: #ddd;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark-gray);
+            line-height: 1.6; 
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px; 
+        }  
+        
+        header {
+            background-color: var(--primary-color); 
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .header-content h1 {
+            flex: 1;
+            text-align: center;
+            margin: 0 20px;
+        }
+        
+        .logo {
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .form-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .form-header h2 {
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+        
+        .form-col {
+            flex: 1;
+            padding: 0 15px;
+            min-width: 250px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .btn-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+        
+        .btn-print {
+            background-color: #27ae60;
+            color: white;
+        }
+        
+        .btn-print:hover {
+            background-color: #219653;
+        }
+        
+        .file-upload {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .file-upload-label {
+            padding: 10px 15px;
+            background-color: var(--light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload-label:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .file-name {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .form-col {
+                flex: 100%;
+                margin-bottom: 15px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: static;
+            top: auto;
+            right: auto;
+        }
+        .user-info span {
+            font-weight: 600;
+            font-size: 18px;
+            color: #fff;
+        }
+        #logoutBtn {
+            background: #fff;
+            color: #1a2a6c;
+            border: none;
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        #logoutBtn:hover {
+            background: #fdbb2d;
+            color: #b21f1f;
+        }
+        .user-menu {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .user-menu i {
+            font-size: 20px;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 120%;
+            right: 0;
+            background: #fff;
+            color: #333;
+            min-width: 150px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            border-radius: 6px;
+            z-index: 100;
+            flex-direction: column;
+        }
+        .dropdown-menu a {
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #333;
+            display: block;
+            transition: background 0.2s;
+        }
+        .dropdown-menu a:hover {
+            background: #f0f0f0;
+        }
+        .user-menu:hover .dropdown-menu {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <img src="images/Manipal Logo.jpg" width="150px">
+            <h1>Audio Visual Asset Management</h1>
+            <div class="user-menu" id="userMenu" style="display:none;">
+                <span id="usernameDisplay"></span>
+                <i class="fas fa-user"></i>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="change_password.html" id="changePassword">Change Password</a>
+                    <a href="#" id="logoutBtn">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h2><i class="fas fa-laptop"></i> Equipment Details</h2>
+            </div>
+            
+            <form id="equipmentForm">
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="institution">Institute/Department</label>
+                            <select id="institution" name="institution" required>
+                                <option value="">Select Institute/Department</option>
+                                <option value="Manipal Institute of Technology">Manipal Institute of Technology</option>
+                                <option value="Manipal Law School">Manipal Law School</option>
+                                <option value="Department of Commerce">Department of Commerce</option>
+                                <option value="T.A.Pai Management Institute">T.A.Pai Management Institute</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <select id="location" name="location" required>
+                                <option value="">Select Location</option>
+                                <option value="Block A">Block A</option>
+                                <option value="Block B">Block B</option>
+                                <option value="Block C">Block C</option>
+                                <option value="Block D">Block D</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="type">Type</label>
+                            <select id="type" name="type" required>
+                                <option value="">Select Type</option>
+                                <option value="classroom">Class Room</option>
+                                <option value="seminar">Seminar Hall</option>
+                                <option value="auditorium">Auditorium</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="roomNo">Room No</label>
+                            <input type="text" id="roomNo" name="roomNo" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="serialNo">Serial No</label>
+                            <input type="text" id="serialNo" name="serialNo" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="model">Model</label>
+                            <input type="text" id="model" name="model" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="brandName">Brand Name</label>
+                            <input type="text" id="brandName" name="brandName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productName">Product Name</label>
+                            <input type="text" id="productName" name="productName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="quantity">Quantity</label>
+                            <input type="number" id="quantity" name="quantity" min="1" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="procurementYear">Year of Procurement</label>
+                            <input type="number" id="procurementYear" name="procurementYear" min="2000" max="2025" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="warrantyDate">Warranty Date</label>
+                            <input type="date" id="warrantyDate" name="warrantyDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="poNumber">PO Number</label>
+                            <input type="text" id="poNumber" name="poNumber" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="installDate">Installation Date</label>
+                            <input type="date" id="installDate" name="installDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cost">Cost</label>
+                            <input type="number" id="cost" name="cost" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="orderDate">Order Date</label>
+                            <input type="date" id="orderDate" name="orderDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="invoiceDate">Invoice Date</label>
+                            <input type="date" id="invoiceDate" name="invoiceDate" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="remarks">Remarks</label>
+                            <textarea id="remarks" name="remarks" rows="3" style="width: 100%; padding: 10px 15px; border: 1px solid var(--border-color); border-radius: 4px;"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="fileUpload">Import File</label>
+                            <div class="file-upload">
+                                <label for="fileInput" class="file-upload-label">
+                                    <i class="fas fa-upload"></i> Choose File
+                                </label>
+                                <input type="file" id="fileInput" style="display: none;">
+                                <span id="fileName" class="file-name">No file chosen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="btn-group">
+                    <button type="button" class="btn btn-print" onclick="window.print()">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                    <button type="reset" class="btn btn-secondary">Reset</button>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+            </form>
+        </div> 
+    </div>
+    
+    <div id="forgotModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.4); z-index:999; align-items:center; justify-content:center;">
+        <div style="background:#fff; color:#333; padding:30px 24px; border-radius:8px; min-width:300px; max-width:90vw; margin:auto; display:flex; flex-direction:column; gap:16px;">
+            <h2 style="margin-bottom:10px;">Reset Password</h2>
+            <input type="text" id="resetUsername" placeholder="Enter your username" style="padding:8px; border-radius:4px; border:1px solid #ccc;">
+            <input type="password" id="newPassword" placeholder="Enter new password" style="padding:8px; border-radius:4px; border:1px solid #ccc;">
+            <input type="password" id="confirmPassword" placeholder="Confirm new password" style="padding:8px; border-radius:4px; border:1px solid #ccc;">
+            <button id="savePasswordBtn" style="padding:10px; background:#1a2a6c; color:#fff; border:none; border-radius:4px; font-weight:600;">Save</button>
+            <button id="closeModalBtn" style="padding:8px; background:#eee; color:#333; border:none; border-radius:4px;">Cancel</button>
+            <div id="resetMsg" style="color:red; font-size:14px;"></div>
+        </div>
+    </div>
+    
+    <div id="changePwdModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.4); z-index:999; align-items:center; justify-content:center;">
+        <div style="background:#fff; color:#333; padding:30px 24px; border-radius:8px; min-width:300px; max-width:90vw; margin:auto; display:flex; flex-direction:column; gap:16px;">
+            <h2 style="margin-bottom:10px;">Change Password</h2>
+            <input type="password" id="currentPwd" placeholder="Current password" style="padding:8px; border-radius:4px; border:1px solid #ccc;">
+            <input type="password" id="newPwd" placeholder="New password" style="padding:8px; border-radius:4px; border:1px solid #ccc;">
+            <input type="password" id="confirmNewPwd" placeholder="Confirm new password" style="padding:8px; border-radius:4px; border:1px solid #ccc;">
+            <button id="saveNewPwdBtn" style="padding:10px; background:#1a2a6c; color:#fff; border:none; border-radius:4px; font-weight:600;">Save</button>
+            <button id="closePwdModalBtn" style="padding:8px; background:#eee; color:#333; border:none; border-radius:4px;">Cancel</button>
+            <div id="pwdMsg" style="color:red; font-size:14px;"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Show username and handle login state
+        const user = localStorage.getItem('loggedInUser');
+        const userMenuDiv = document.getElementById('userMenu');
+        const usernameDisplay = document.getElementById('usernameDisplay');
+        if (user) {
+            usernameDisplay.textContent = `HEY, ${user.toUpperCase()} `;
+            userMenuDiv.style.display = 'flex';
+        } else {
+            window.location.href = 'Login.html';
+        }
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.onclick = function() {
+                localStorage.removeItem('loggedInUser');
+                window.location.href = 'Login.html';
+            };
+        }
+        const changePasswordLink = document.getElementById('changePassword');
+        if (changePasswordLink) {
+            changePasswordLink.onclick = function(e) {
+                e.preventDefault();
+                window.location.href = 'change_password.html';
+            };
+        }
+
+        // Simple form validation;
+        document.getElementById('equipmentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const requiredFields = [
+                'institution', 'location', 'type', 'roomNo', 'serialNo', 'model', 'brandName', 'productName', 'quantity',
+                'procurementYear', 'warrantyDate', 'poNumber', 'cost', 'orderDate', 'invoiceDate', 'installDate'
+            ];
+            let valid = true;
+            requiredFields.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el.value) {
+                    valid = false;
+                    el.style.border = '2px solid red';
+                } else {
+                    el.style.border = '';
+                }
+            });
+            if (!valid) {
+                alert('Please fill all required fields.');
+                return;
+            }
+
+            // Get all form data
+            const formData = {
+                institution: document.getElementById('institution').value,
+                location: document.getElementById('location').value,
+                type: document.getElementById('type').value,
+                roomNo: document.getElementById('roomNo').value,
+                serialNo: document.getElementById('serialNo').value,
+                model: document.getElementById('model').value,
+                brandName: document.getElementById('brandName').value,
+                productName: document.getElementById('productName').value,
+                quantity: document.getElementById('quantity').value,
+                procurementYear: document.getElementById('procurementYear').value,
+                warrantyDate: document.getElementById('warrantyDate').value,
+                poNumber: document.getElementById('poNumber').value,
+                cost: document.getElementById('cost').value,
+                orderDate: document.getElementById('orderDate').value,
+                invoiceDate: document.getElementById('invoiceDate').value,
+                installDate: document.getElementById('installDate').value,
+                remarks: document.getElementById('remarks').value
+            };
+
+            // Send to backend
+            try {
+                const response = await fetch('/api/devices', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    alert('Equipment added!');
+                    document.getElementById('equipmentForm').reset();
+                    document.getElementById('fileName').textContent = 'No file chosen';
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert('Failed to add equipment.');
+                }
+            } catch (err) {
+                alert('Error connecting to server.');
+            }
+        });
+        
+        // File upload display
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const fileName = document.getElementById('fileName');
+            if (this.files.length > 0) { 
+                fileName.textContent = this.files[0].name;
+            } else {
+                fileName.textContent = 'No file chosen';
+            }
+        });
+
+        // Passwords storage for demo (in real apps, never store passwords in localStorage)
+        if (!localStorage.getItem('userPasswords')) {
+            localStorage.setItem('userPasswords', JSON.stringify({
+                'Subin': 'Subin123',
+                'Pavan': 'Pavan123'
+            }));
+        }
+
+        // Forgot Password Modal Logic
+        const forgotLink = document.querySelector('.forgot-password a');
+        const forgotModal = document.getElementById('forgotModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const savePasswordBtn = document.getElementById('savePasswordBtn');
+        const resetMsg = document.getElementById('resetMsg');
+
+        forgotLink.onclick = function(e) {
+            e.preventDefault();
+            forgotModal.style.display = 'flex';
+            resetMsg.textContent = '';
+            document.getElementById('resetUsername').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        };
+
+        closeModalBtn.onclick = function() {
+            forgotModal.style.display = 'none';
+        };
+
+        savePasswordBtn.onclick = function() {
+            const username = document.getElementById('resetUsername').value.trim();
+            const newPwd = document.getElementById('newPassword').value;
+            const confirmPwd = document.getElementById('confirmPassword').value;
+            let passwords = JSON.parse(localStorage.getItem('userPasswords'));
+
+            if (!username || !passwords[username]) {
+                resetMsg.textContent = 'Invalid username.';
+                return;
+            }
+            if (!newPwd || !confirmPwd) {
+                resetMsg.textContent = 'Please fill all fields.';
+                return;
+            }
+            if (newPwd !== confirmPwd) {
+                resetMsg.textContent = 'Passwords do not match.';
+                return;
+            }
+            passwords[username] = newPwd;
+            localStorage.setItem('userPasswords', JSON.stringify(passwords));
+            resetMsg.style.color = 'green';
+            resetMsg.textContent = 'Password changed! You can now log in.';
+            setTimeout(() => {
+                forgotModal.style.display = 'none';
+            }, 1200);
+        };
+
+        // Change Password Modal Logic
+        const changePwdModal = document.getElementById('changePwdModal');
+        const closePwdModalBtn = document.getElementById('closePwdModalBtn');
+        if (closePwdModalBtn) {
+            closePwdModalBtn.onclick = function() {
+                const changePwdModal = document.getElementById('changePwdModal');
+                if (changePwdModal) changePwdModal.style.display = 'none';
+            };
+        }
+        const saveNewPwdBtn = document.getElementById('saveNewPwdBtn');
+        if (saveNewPwdBtn) {
+            saveNewPwdBtn.onclick = function() {
+                const user = localStorage.getItem('loggedInUser');
+                let passwords = JSON.parse(localStorage.getItem('userPasswords'));
+                const currentPwd = document.getElementById('currentPwd').value;
+                const newPwd = document.getElementById('newPwd').value;
+                const confirmNewPwd = document.getElementById('confirmNewPwd').value;
+                const pwdMsg = document.getElementById('pwdMsg');
+                const changePwdModal = document.getElementById('changePwdModal');
+                if (!currentPwd || !newPwd || !confirmNewPwd) {
+                    if (pwdMsg) pwdMsg.textContent = 'Please fill all fields.';
+                    return;
+                }
+                if (passwords[user] !== currentPwd) {
+                    if (pwdMsg) pwdMsg.textContent = 'Current password is incorrect.';
+                    return;
+                }
+                if (newPwd !== confirmNewPwd) {
+                    if (pwdMsg) pwdMsg.textContent = 'New passwords do not match.';
+                    return;
+                }
+                passwords[user] = newPwd;
+                localStorage.setItem('userPasswords', JSON.stringify(passwords));
+                if (pwdMsg) {
+                    pwdMsg.style.color = 'green';
+                    pwdMsg.textContent = 'Password changed successfully!';
+                }
+                setTimeout(() => {
+                    if (changePwdModal) changePwdModal.style.display = 'none';
+                    if (pwdMsg) pwdMsg.style.color = 'red';
+                }, 1200);
+            };
+        }
+    </script>
+</body>
+</html>
